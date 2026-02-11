@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+}
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: #1f2430;
+}
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+}
+h1 {
+  margin-bottom: 8px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #d9dfef;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 14px;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.two-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+label {
+  font-weight: 600;
+}
+textarea, input, select, button {
+  font: inherit;
+}
+textarea, input, select {
+  border: 1px solid #c8d1ea;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+button {
+  border: 1px solid #c8d1ea;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button.primary {
+  background: #2655f6;
+  color: #fff;
+  border-color: #2655f6;
+}
+.actions {
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.help {
+  color: #4b5565;
+  margin: 6px 0;
+}
+small {
+  color: #4b5565;
+}
+#status {
+  min-height: 1.2em;
+  font-weight: 600;
+}
+.check-row label {
+  font-weight: 500;
+}

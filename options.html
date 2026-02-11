@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>앵커 구간 텍스트 추출기 설정</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>앵커 구간 텍스트 추출기 설정</h1>
+    <p class="help">단축키를 누르면 현재 페이지의 본문 텍스트(document.body.innerText)에서 시작/종료 앵커 사이를 추출해 TXT로 저장합니다.</p>
+
+    <section class="card">
+      <h2>프로필</h2>
+      <div class="row">
+        <label for="profileSelect">현재 프로필</label>
+        <select id="profileSelect"></select>
+      </div>
+      <div class="row actions">
+        <button id="newProfileBtn" type="button">새 프로필 만들기</button>
+        <button id="renameProfileBtn" type="button">프로필 이름 변경</button>
+        <button id="deleteProfileBtn" type="button">현재 프로필 삭제</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>앵커 설정</h2>
+      <div class="row">
+        <label for="startAnchor">시작 앵커 문자열</label>
+        <textarea id="startAnchor" rows="3" placeholder="예: [START]"></textarea>
+      </div>
+      <div class="row">
+        <label for="endAnchor">종료 앵커 문자열</label>
+        <textarea id="endAnchor" rows="3" placeholder="예: [END]"></textarea>
+      </div>
+      <div class="row two-cols">
+        <div>
+          <label for="startOccurrence">시작 발생 순번 (정수, 음수 허용)</label>
+          <input id="startOccurrence" type="number" step="1" value="1" />
+          <small>1=첫 번째, 2=두 번째, -1=마지막, -2=뒤에서 두 번째</small>
+        </div>
+        <div>
+          <label for="endOccurrence">종료 발생 순번 (정수, 음수 허용)</label>
+          <input id="endOccurrence" type="number" step="1" value="1" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>매칭 모드</h2>
+      <div class="row">
+        <label for="matchPreset">프리셋</label>
+        <select id="matchPreset">
+          <option value="recommended">권장(기본)</option>
+          <option value="strict">엄격</option>
+          <option value="lenient">느슨</option>
+        </select>
+      </div>
+      <div class="row check-row">
+        <label><input id="caseInsensitive" type="checkbox" checked /> 대소문자 무시</label>
+      </div>
+      <div class="row check-row">
+        <label><input id="whitespaceNormalized" type="checkbox" checked /> 매칭 시 공백 정규화(연속 공백/탭/줄바꿈을 1칸으로 취급)</label>
+      </div>
+      <p class="help">엄격 모드: 대소문자 구분 + 공백 정규화 끔 + 정확 일치 성향. 느슨 모드: 대소문자 무시 + 공백 정규화 + 문장부호 차이 일부 허용.</p>
+    </section>
+
+    <section class="card">
+      <h2>선택 기능</h2>
+      <div class="row check-row">
+        <label><input id="cleanSpacesKeepLines" type="checkbox" /> 공백만 정리(줄바꿈 유지)</label>
+      </div>
+      <div class="row check-row">
+        <label><input id="saveAndCopyClipboard" type="checkbox" /> 파일 저장 + 클립보드 복사</label>
+      </div>
+    </section>
+
+    <div class="row actions">
+      <button id="saveBtn" type="button" class="primary">저장</button>
+      <span id="status" aria-live="polite"></span>
+    </div>
+
+    <section class="card">
+      <h2>사용 방법 요약</h2>
+      <ol>
+        <li>시작/종료 앵커와 발생 순번을 입력하고 저장합니다.</li>
+        <li>필요하면 프로필을 만들어 페이지 유형별로 설정을 분리합니다.</li>
+        <li>대상 페이지에서 단축키(기본: Ctrl+Shift+Y)를 누릅니다.</li>
+        <li>저장된 파일명은 날짜__도메인__페이지제목.txt 형식입니다.</li>
+      </ol>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
