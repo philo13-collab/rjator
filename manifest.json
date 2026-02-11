@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "앵커 구간 텍스트 추출기",
+  "description": "단축키로 페이지 텍스트에서 시작/끝 앵커 사이 구간을 추출하여 TXT로 저장합니다.",
+  "version": "1.0.0",
+  "permissions": [
+    "storage",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "extract-anchor-range": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "현재 페이지에서 앵커 구간을 추출해 TXT로 저장"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
